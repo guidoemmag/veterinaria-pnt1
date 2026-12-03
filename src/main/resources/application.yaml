@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: veterinaria
+  # Dónde está la base: el contenedor MySQL de Docker, en el puerto 3306.
+  datasource:
+    url: jdbc:mysql://localhost:3306/veterinaria
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    show-sql: true            # muestra en la consola el SQL que arma JPA
+    hibernate:
+      ddl-auto: update        # si falta alguna tabla, la crea a partir de las entidades

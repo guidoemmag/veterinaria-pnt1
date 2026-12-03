@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Veterinaria - Turnos</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <nav>
+        <a href="home.html">Inicio</a>
+        <a href="turnos.html">Turnos</a>
+        <a href="mascotas.html">Mascotas</a>
+        <a href="duenos.html">Dueños</a>
+        <a href="veterinarios.html">Veterinarios</a>
+        <a href="index.html">Salir</a>
+    </nav>
+    <main>
+        <h1>Agenda de turnos</h1>
+        <label for="filtroFecha">Día: </label>
+        <input type="date" id="filtroFecha" onchange="mostrarTurnos()">
+        <button onclick="mostrarFormularioTurno()">+ Nuevo turno</button>
+        <p id="mensaje"></p>
+
+        <!-- Formulario para dar un turno -->
+        <div class="formulario" id="formularioTurno">
+            <h3>Nuevo turno</h3>
+            <label for="mascotaId">Mascota *</label>
+            <select id="mascotaId"></select>
+            <label for="veterinarioId">Veterinario *</label>
+            <select id="veterinarioId"></select>
+            <label for="fecha">Día *</label>
+            <input type="date" id="fecha">
+            <label for="hora">Horario *</label>
+            <select id="hora"></select>
+            <label for="motivo">Motivo de la consulta *</label>
+            <input type="text" id="motivo">
+            <br><br>
+            <button onclick="darTurno()">Dar turno</button>
+            <button class="boton-gris" onclick="document.getElementById('formularioTurno').style.display = 'none'">Cancelar</button>
+        </div>
+
+        <!-- Formulario para registrar la atención -->
+        <div class="formulario" id="formularioAtencion">
+            <h3 id="tituloAtencion">Registrar atención</h3>
+            <input type="hidden" id="turnoId">
+            <label for="diagnostico">Diagnóstico *</label>
+            <textarea id="diagnostico" rows="3"></textarea>
+            <br><br>
+            <button onclick="atender()">Guardar atención</button>
+            <button class="boton-gris" onclick="document.getElementById('formularioAtencion').style.display = 'none'">Cancelar</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr><th>Hora</th><th>Mascota</th><th>Veterinario</th><th>Motivo</th><th>Estado</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="tabla"></tbody>
+        </table>
+    </main>
+
+    <script src="js/comun.js"></script>
+    <script src="js/turnos.js"></script>
+</body>
+</html>

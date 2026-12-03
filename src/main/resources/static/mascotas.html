@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Veterinaria - Mascotas</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <nav>
+        <a href="home.html">Inicio</a>
+        <a href="turnos.html">Turnos</a>
+        <a href="mascotas.html">Mascotas</a>
+        <a href="duenos.html">Dueños</a>
+        <a href="veterinarios.html">Veterinarios</a>
+        <a href="index.html">Salir</a>
+    </nav>
+    <main>
+        <h1>Mascotas</h1>
+        <button onclick="mostrarFormulario(null)">+ Nueva mascota</button>
+        <p id="mensaje"></p>
+
+        <div class="formulario" id="formulario">
+            <h3 id="tituloFormulario">Nueva mascota</h3>
+            <input type="hidden" id="id">
+            <label for="nombre">Nombre *</label>
+            <input type="text" id="nombre">
+            <label for="especie">Especie *</label>
+            <select id="especie">
+                <option value="">Elegí...</option>
+                <option value="PERRO">Perro</option>
+                <option value="GATO">Gato</option>
+                <option value="AVE">Ave</option>
+                <option value="CONEJO">Conejo</option>
+                <option value="OTRO">Otro</option>
+            </select>
+            <label for="raza">Raza</label>
+            <input type="text" id="raza">
+            <label for="fechaNacimiento">Fecha de nacimiento</label>
+            <input type="date" id="fechaNacimiento">
+            <label for="duenoId">Dueño *</label>
+            <select id="duenoId"></select>
+            <br><br>
+            <button onclick="guardar()">Guardar</button>
+            <button class="boton-gris" onclick="ocultarFormulario()">Cancelar</button>
+        </div>
+
+        <!-- Historia clínica de la mascota elegida -->
+        <div class="formulario" id="historia">
+            <h3 id="tituloHistoria">Historia clínica</h3>
+            <table>
+                <thead><tr><th>Fecha</th><th>Veterinario</th><th>Motivo</th><th>Diagnóstico</th></tr></thead>
+                <tbody id="tablaHistoria"></tbody>
+            </table>
+            <br>
+            <button class="boton-gris" onclick="document.getElementById('historia').style.display = 'none'">Cerrar</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr><th>Nombre</th><th>Especie</th><th>Raza</th><th>Nacimiento</th><th>Dueño</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="tabla"></tbody>
+        </table>
+    </main>
+
+    <script src="js/comun.js"></script>
+    <script src="js/mascotas.js"></script>
+</body>
+</html>

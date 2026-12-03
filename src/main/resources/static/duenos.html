@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Veterinaria - Dueños</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <nav>
+        <a href="home.html">Inicio</a>
+        <a href="turnos.html">Turnos</a>
+        <a href="mascotas.html">Mascotas</a>
+        <a href="duenos.html">Dueños</a>
+        <a href="veterinarios.html">Veterinarios</a>
+        <a href="index.html">Salir</a>
+    </nav>
+    <main>
+        <h1>Dueños</h1>
+        <button onclick="mostrarFormulario(null)">+ Nuevo dueño</button>
+        <p id="mensaje"></p>
+
+        <!-- Formulario de alta y modificación (oculto hasta que se usa) -->
+        <div class="formulario" id="formulario">
+            <h3 id="tituloFormulario">Nuevo dueño</h3>
+            <input type="hidden" id="id">
+            <label for="nombre">Nombre *</label>
+            <input type="text" id="nombre">
+            <label for="apellido">Apellido *</label>
+            <input type="text" id="apellido">
+            <label for="dni">DNI * (sin puntos)</label>
+            <input type="text" id="dni" maxlength="8">
+            <label for="telefono">Teléfono *</label>
+            <input type="text" id="telefono">
+            <label for="email">Email</label>
+            <input type="email" id="email">
+            <br><br>
+            <button onclick="guardar()">Guardar</button>
+            <button class="boton-gris" onclick="ocultarFormulario()">Cancelar</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr><th>Apellido</th><th>Nombre</th><th>DNI</th><th>Teléfono</th><th>Email</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="tabla"></tbody>
+        </table>
+    </main>
+
+    <script src="js/comun.js"></script>
+    <script src="js/duenos.js"></script>
+</body>
+</html>

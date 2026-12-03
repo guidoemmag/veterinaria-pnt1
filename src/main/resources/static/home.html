@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Veterinaria - Inicio</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <nav>
+        <a href="home.html">Inicio</a>
+        <a href="turnos.html">Turnos</a>
+        <a href="mascotas.html">Mascotas</a>
+        <a href="duenos.html">Dueños</a>
+        <a href="veterinarios.html">Veterinarios</a>
+        <a href="index.html">Salir</a>
+    </nav>
+    <main>
+        <h1>Bienvenido</h1>
+        <p>Desde el menú se gestionan los turnos, las mascotas, los dueños y los veterinarios.</p>
+
+        <h2>Turnos de hoy</h2>
+        <table>
+            <thead>
+                <tr><th>Hora</th><th>Mascota</th><th>Veterinario</th><th>Motivo</th><th>Estado</th></tr>
+            </thead>
+            <tbody id="tablaHoy"></tbody>
+        </table>
+    </main>
+
+    <script src="js/comun.js"></script>
+    <script>
+        let mascotas = [];
+        let veterinarios = [];
+
+        // Primero traigo mascotas y veterinarios (para mostrar los nombres) y después los turnos.
+        fetch('/api/mascotas')
+            .then(response => response.json())
+            .then(datos => {
+                mascotas = datos;
+                return fetch('/api/veterinarios');
+            })
+            .then(response => response.json())
+            .then(datos => {
+                veterinarios = datos;
+                return fetch('/api/turnos');
+            })
+            .then(response => response.json())
+            .then(turnos => {
+                const tabla = document.getElementById('tablaHoy');
+                tabla.innerHTML = '';
+                turnos.forEach(turno => {
+                    if (turno.fechaHora.substring(0, 10) === hoy()) {
+                        const mascota = mascotas.find(m => m.id === turno.mascotaId);
+                        const veterinario = veterinarios.find(v => v.id === turno.veterinarioId);
+                        tabla.innerHTML += '<tr>' +
+                            '<td>' + formatearHora(turno.fechaHora) + '</td>' +
+                            '<td>' + mascota.nombre + '</td>' +
+                            '<td>' + veterinario.apellido + '</td>' +
+                            '<td>' + turno.motivo + '</td>' +
+                            '<td>' + turno.estado + '</td>' +
+                            '</tr>';
+                    }
+                });
+                if (tabla.innerHTML === '') {
+                    tabla.innerHTML = '<tr><td colspan="5">No hay turnos para hoy</td></tr>';
+                }
+            });
+    </script>
+</body>
+</html>
