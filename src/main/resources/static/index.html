@@ -2,46 +2,49 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Veterinaria - Ingresar</title>
+    <title>Veterinaria ORT</title>
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-    <div class="caja-login">
-        <h1>Veterinaria ORT</h1>
-        <form id="formLogin">
-            <label for="email">Email</label>
-            <input type="email" id="email" required>
-            <label for="clave">Clave</label>
-            <input type="password" id="clave" required>
-            <button type="submit">Ingresar</button>
-        </form>
-        <p id="mensaje"></p>
-        <p><small>Usuario de prueba: recepcion@veterinaria.com / vet1234</small></p>
-    </div>
+    <!-- Landing: la página pública, la que ve cualquiera antes de iniciar sesión -->
+    <nav>
+        <a href="index.html">🐾 Veterinaria ORT</a>
+        <span class="usuario"><a href="login.html">🔑 Ingresar</a></span>
+    </nav>
 
-    <script src="js/comun.js"></script>
-    <script>
-        document.getElementById('formLogin').addEventListener('submit', function (event) {
-            event.preventDefault(); // que no se recargue la página
+    <header class="portada">
+        <h1>Cuidamos a tu mascota como parte de la familia</h1>
+        <p>Consultas, vacunación, estudios y seguimiento de la historia clínica, todo en un solo lugar.</p>
+        <a class="boton-grande" href="login.html">Ingresar al sistema</a>
+    </header>
 
-            const datos = {
-                email: document.getElementById('email').value,
-                clave: document.getElementById('clave').value
-            };
+    <main>
+        <h2>Servicios</h2>
+        <div class="tarjetas">
+            <div class="tarjeta">
+                <div class="tarjeta-icono">🩺</div>
+                <h3>Consultas</h3>
+                <p>Clínica general y especialidades con turno previo.</p>
+            </div>
+            <div class="tarjeta">
+                <div class="tarjeta-icono">💉</div>
+                <h3>Vacunación</h3>
+                <p>Plan de vacunas y recordatorio de los refuerzos.</p>
+            </div>
+            <div class="tarjeta">
+                <div class="tarjeta-icono">🧪</div>
+                <h3>Estudios</h3>
+                <p>Análisis de sangre y de orina, radiografías y ecografías.</p>
+            </div>
+            <div class="tarjeta">
+                <div class="tarjeta-icono">📋</div>
+                <h3>Historia clínica</h3>
+                <p>Cada atención y cada estudio quedan registrados.</p>
+            </div>
+        </div>
 
-            fetch('/api/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(datos)
-            })
-                .then(response => response.text().then(texto => {
-                    if (response.ok) {
-                        window.location.href = 'home.html'; // login correcto
-                    } else {
-                        mostrarMensaje(texto, true);       // "Email o clave incorrectos"
-                    }
-                }));
-        });
-    </script>
+        <h2>Horarios</h2>
+        <p>🕘 Lunes a sábado de 9 a 18 hs, con turnos cada 30 minutos. Los domingos no atendemos.</p>
+    </main>
 </body>
 </html>

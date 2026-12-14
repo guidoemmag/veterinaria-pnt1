@@ -1,3 +1,5 @@
+protegerPagina(['ADMIN']);
+
 let veterinarios = [];
 
 function cargarVeterinarios() {
@@ -14,8 +16,8 @@ function cargarVeterinarios() {
                     '<td>' + veterinario.matricula + '</td>' +
                     '<td>' + veterinario.especialidad + '</td>' +
                     '<td>' +
-                    '<button onclick="mostrarFormulario(' + veterinario.id + ')">Editar</button>' +
-                    '<button class="boton-rojo" onclick="eliminar(' + veterinario.id + ')">Eliminar</button>' +
+                    botonIcono('✏️', 'Editar', 'mostrarFormulario(' + veterinario.id + ')') +
+                    botonIcono('🗑️', 'Eliminar', 'eliminar(' + veterinario.id + ')', 'boton-rojo') +
                     '</td>' +
                     '</tr>';
             });

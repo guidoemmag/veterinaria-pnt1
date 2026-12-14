@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 // Usuario del sistema (personal de la veterinaria) para el login.
+// El rol decide qué puede hacer cada uno: ADMIN, RECEPCION o VETERINARIO.
 @Entity
 @Table(name = "usuarios")
 @Getter
@@ -20,4 +21,5 @@ public class Usuario {
     private String nombre;
     private String email;
     private String clave;
+    private String rol;              // ADMIN, RECEPCION o VETERINARIO
 }

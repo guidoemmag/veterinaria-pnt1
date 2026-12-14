@@ -1,3 +1,5 @@
+protegerPagina(['ADMIN', 'RECEPCION']);
+
 let duenos = [];
 
 function cargarDuenos() {
@@ -15,8 +17,8 @@ function cargarDuenos() {
                     '<td>' + dueno.telefono + '</td>' +
                     '<td>' + (dueno.email || '') + '</td>' +
                     '<td>' +
-                    '<button onclick="mostrarFormulario(' + dueno.id + ')">Editar</button>' +
-                    '<button class="boton-rojo" onclick="eliminar(' + dueno.id + ')">Eliminar</button>' +
+                    botonIcono('✏️', 'Editar', 'mostrarFormulario(' + dueno.id + ')') +
+                    botonIcono('🗑️', 'Eliminar', 'eliminar(' + dueno.id + ')', 'boton-rojo') +
                     '</td>' +
                     '</tr>';
             });

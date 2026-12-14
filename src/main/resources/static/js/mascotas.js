@@ -1,3 +1,7 @@
+protegerPagina(['ADMIN', 'RECEPCION', 'VETERINARIO']);
+// Alta, modificación y baja: admin y recepción. La historia clínica la ven todos.
+ocultarSiNoPuede('botonNuevo', ['ADMIN', 'RECEPCION']);
+
 let mascotas = [];
 let duenos = [];
 
@@ -22,17 +26,18 @@ function cargarMascotas() {
             tabla.innerHTML = '';
             mascotas.forEach(mascota => {
                 const dueno = duenos.find(d => d.id === mascota.duenoId);
+                let botones = botonIcono('📋', 'Historia clínica', 'verHistoria(' + mascota.id + ')', 'boton-gris');
+                if (puede(['ADMIN', 'RECEPCION'])) {
+                    botones += botonIcono('✏️', 'Editar', 'mostrarFormulario(' + mascota.id + ')') +
+                               botonIcono('🗑️', 'Eliminar', 'eliminar(' + mascota.id + ')', 'boton-rojo');
+                }
                 tabla.innerHTML += '<tr>' +
                     '<td>' + mascota.nombre + '</td>' +
-                    '<td>' + mascota.especie + '</td>' +
+                    '<td>' + iconoEspecie(mascota.especie) + ' ' + mascota.especie + '</td>' +
                     '<td>' + (mascota.raza || '') + '</td>' +
                     '<td>' + formatearFecha(mascota.fechaNacimiento) + '</td>' +
                     '<td>' + dueno.apellido + ', ' + dueno.nombre + '</td>' +
-                    '<td>' +
-                    '<button class="boton-gris" onclick="verHistoria(' + mascota.id + ')">Historia</button>' +
-                    '<button onclick="mostrarFormulario(' + mascota.id + ')">Editar</button>' +
-                    '<button class="boton-rojo" onclick="eliminar(' + mascota.id + ')">Eliminar</button>' +
-                    '</td>' +
+                    '<td>' + botones + '</td>' +
                     '</tr>';
             });
         });
@@ -103,7 +108,7 @@ function eliminar(id) {
     }
 }
 
-// Historia clínica: los turnos ATENDIDOS de la mascota, con su diagnóstico.
+// Historia clínica: los turnos ATENDIDOS de la mascota, con su diagnóstico, y sus estudios.
 function verHistoria(id) {
     const mascota = mascotas.find(m => m.id === id);
     document.getElementById('tituloHistoria').textContent = 'Historia clínica de ' + mascota.nombre;
@@ -132,6 +137,25 @@ function verHistoria(id) {
             });
             if (tabla.innerHTML === '') {
                 tabla.innerHTML = '<tr><td colspan="4">Todavía no tiene atenciones</td></tr>';
+            }
+            return fetch('/api/estudios');
+        })
+        .then(response => response.json())
+        .then(estudios => {
+            const tabla = document.getElementById('tablaEstudios');
+            tabla.innerHTML = '';
+            estudios.forEach(estudio => {
+                if (estudio.mascotaId === id) {
+                    tabla.innerHTML += '<tr>' +
+                        '<td>' + formatearFecha(estudio.fechaSolicitud) + '</td>' +
+                        '<td>' + estudio.tipo + '</td>' +
+                        '<td>' + etiquetaEstado(estudio.estado) + '</td>' +
+                        '<td>' + (estudio.resultado || '') + '</td>' +
+                        '</tr>';
+                }
+            });
+            if (tabla.innerHTML === '') {
+                tabla.innerHTML = '<tr><td colspan="4">No tiene estudios</td></tr>';
             }
             document.getElementById('historia').style.display = 'block';
         });

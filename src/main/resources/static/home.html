@@ -6,17 +6,10 @@
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-    <nav>
-        <a href="home.html">Inicio</a>
-        <a href="turnos.html">Turnos</a>
-        <a href="mascotas.html">Mascotas</a>
-        <a href="duenos.html">Dueños</a>
-        <a href="veterinarios.html">Veterinarios</a>
-        <a href="index.html">Salir</a>
-    </nav>
+    <nav id="menu"></nav> <!-- lo arma comun.js según el rol -->
     <main>
-        <h1>Bienvenido</h1>
-        <p>Desde el menú se gestionan los turnos, las mascotas, los dueños y los veterinarios.</p>
+        <h1 id="bienvenida">Bienvenido</h1>
+        <p>Desde el menú se accede a lo que corresponde a tu rol.</p>
 
         <h2>Turnos de hoy</h2>
         <table>
@@ -29,6 +22,9 @@
 
     <script src="js/comun.js"></script>
     <script>
+        protegerPagina(['ADMIN', 'RECEPCION', 'VETERINARIO']);
+        document.getElementById('bienvenida').textContent = 'Bienvenido (' + rolActual() + ')';
+
         let mascotas = [];
         let veterinarios = [];
 
@@ -54,10 +50,10 @@
                         const veterinario = veterinarios.find(v => v.id === turno.veterinarioId);
                         tabla.innerHTML += '<tr>' +
                             '<td>' + formatearHora(turno.fechaHora) + '</td>' +
-                            '<td>' + mascota.nombre + '</td>' +
+                            '<td>' + iconoEspecie(mascota.especie) + ' ' + mascota.nombre + '</td>' +
                             '<td>' + veterinario.apellido + '</td>' +
                             '<td>' + turno.motivo + '</td>' +
-                            '<td>' + turno.estado + '</td>' +
+                            '<td>' + etiquetaEstado(turno.estado) + '</td>' +
                             '</tr>';
                     }
                 });

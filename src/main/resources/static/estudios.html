@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Veterinaria - Estudios</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <nav id="menu"></nav> <!-- lo arma comun.js según el rol -->
+    <main>
+        <h1>Estudios</h1>
+        <p>Análisis de sangre y de orina, radiografías y ecografías que piden los veterinarios.</p>
+        <button id="botonNuevo" onclick="mostrarFormularioEstudio()">➕ Pedir estudio</button>
+        <p id="mensaje"></p>
+
+        <!-- Formulario para pedir un estudio -->
+        <div class="formulario" id="formularioEstudio">
+            <h3>Pedir estudio</h3>
+            <label for="mascotaId">Mascota *</label>
+            <select id="mascotaId"></select>
+            <label for="veterinarioId">Veterinario que lo pide *</label>
+            <select id="veterinarioId"></select>
+            <label for="tipo">Tipo de estudio *</label>
+            <select id="tipo">
+                <option value="">Elegí...</option>
+                <option value="SANGRE">Análisis de sangre</option>
+                <option value="ORINA">Análisis de orina</option>
+                <option value="RADIOGRAFIA">Radiografía</option>
+                <option value="ECOGRAFIA">Ecografía</option>
+            </select>
+            <br><br>
+            <button onclick="pedirEstudio()">Pedir</button>
+            <button class="boton-gris" onclick="document.getElementById('formularioEstudio').style.display = 'none'">Cancelar</button>
+        </div>
+
+        <!-- Formulario para cargar el resultado -->
+        <div class="formulario" id="formularioResultado">
+            <h3 id="tituloResultado">Cargar resultado</h3>
+            <input type="hidden" id="estudioId">
+            <label for="resultado">Resultado *</label>
+            <textarea id="resultado" rows="3" placeholder="Ej: Hemograma normal. Glucemia 95 mg/dl."></textarea>
+            <br><br>
+            <button onclick="cargarResultado()">Guardar resultado</button>
+            <button class="boton-gris" onclick="document.getElementById('formularioResultado').style.display = 'none'">Cancelar</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr><th>Pedido</th><th>Mascota</th><th>Tipo</th><th>Veterinario</th><th>Estado</th><th>Resultado</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="tabla"></tbody>
+        </table>
+    </main>
+
+    <script src="js/comun.js"></script>
+    <script src="js/estudios.js"></script>
+</body>
+</html>

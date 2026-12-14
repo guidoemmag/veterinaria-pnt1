@@ -18,12 +18,14 @@ public class AuthController {
     }
 
     // POST (y no GET) para que la clave viaje en el body y no se vea en la URL.
+    // Si el login es correcto devuelve el ROL del usuario (ADMIN, RECEPCION o VETERINARIO),
+    // que el front usa para saber qué mostrar.
     @PostMapping
     public ResponseEntity<String> login(@RequestBody LoginDTO dto) {
         Usuario usuario = authService.login(dto);
         if (usuario == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Email o clave incorrectos"); // 401
         }
-        return ResponseEntity.ok(usuario.getNombre()); // 200
+        return ResponseEntity.ok(usuario.getRol()); // 200
     }
 }

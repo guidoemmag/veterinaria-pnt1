@@ -6,17 +6,10 @@
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-    <nav>
-        <a href="home.html">Inicio</a>
-        <a href="turnos.html">Turnos</a>
-        <a href="mascotas.html">Mascotas</a>
-        <a href="duenos.html">Dueños</a>
-        <a href="veterinarios.html">Veterinarios</a>
-        <a href="index.html">Salir</a>
-    </nav>
+    <nav id="menu"></nav> <!-- lo arma comun.js según el rol -->
     <main>
         <h1>Dueños</h1>
-        <button onclick="mostrarFormulario(null)">+ Nuevo dueño</button>
+        <button onclick="mostrarFormulario(null)">➕ Nuevo dueño</button>
         <p id="mensaje"></p>
 
         <!-- Formulario de alta y modificación (oculto hasta que se usa) -->

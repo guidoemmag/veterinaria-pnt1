@@ -1,3 +1,7 @@
+protegerPagina(['ADMIN', 'RECEPCION', 'VETERINARIO']);
+// Dar turno: admin y recepción. Atender: admin y veterinario.
+ocultarSiNoPuede('botonNuevo', ['ADMIN', 'RECEPCION']);
+
 let turnos = [];
 let mascotas = [];
 let veterinarios = [];
@@ -39,19 +43,23 @@ function mostrarTurnos() {
             const mascota = mascotas.find(m => m.id === turno.mascotaId);
             const veterinario = veterinarios.find(v => v.id === turno.veterinarioId);
 
-            // Sólo los turnos pendientes se pueden atender o cancelar.
+            // Sólo los turnos pendientes se pueden atender o cancelar, y cada botón según el rol.
             let botones = '';
             if (turno.estado === 'PENDIENTE') {
-                botones = '<button onclick="mostrarFormularioAtencion(' + turno.id + ')">Atender</button>' +
-                          '<button class="boton-rojo" onclick="cancelar(' + turno.id + ')">Cancelar</button>';
+                if (puede(['ADMIN', 'VETERINARIO'])) {
+                    botones += botonIcono('🩺', 'Atender', 'mostrarFormularioAtencion(' + turno.id + ')');
+                }
+                if (puede(['ADMIN', 'RECEPCION'])) {
+                    botones += botonIcono('❌', 'Cancelar turno', 'cancelar(' + turno.id + ')', 'boton-rojo');
+                }
             }
 
             tabla.innerHTML += '<tr>' +
                 '<td>' + formatearHora(turno.fechaHora) + '</td>' +
-                '<td>' + mascota.nombre + '</td>' +
+                '<td>' + iconoEspecie(mascota.especie) + ' ' + mascota.nombre + '</td>' +
                 '<td>' + veterinario.apellido + '</td>' +
                 '<td>' + turno.motivo + '</td>' +
-                '<td>' + turno.estado + '</td>' +
+                '<td>' + etiquetaEstado(turno.estado) + '</td>' +
                 '<td>' + botones + '</td>' +
                 '</tr>';
         }

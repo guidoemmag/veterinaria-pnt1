@@ -15,7 +15,8 @@ CREATE TABLE IF NOT EXISTS usuarios (
     id      BIGINT AUTO_INCREMENT PRIMARY KEY,
     nombre  VARCHAR(60)  NOT NULL,
     email   VARCHAR(100) NOT NULL UNIQUE,
-    clave   VARCHAR(60)  NOT NULL
+    clave   VARCHAR(60)  NOT NULL,
+    rol     VARCHAR(20)  NOT NULL      -- ADMIN, RECEPCION o VETERINARIO
 );
 
 CREATE TABLE IF NOT EXISTS duenos (
@@ -57,11 +58,27 @@ CREATE TABLE IF NOT EXISTS turnos (
     FOREIGN KEY (veterinario_id) REFERENCES veterinarios(id)
 );
 
+CREATE TABLE IF NOT EXISTS estudios (
+    id               BIGINT AUTO_INCREMENT PRIMARY KEY,
+    mascota_id       BIGINT       NOT NULL,
+    veterinario_id   BIGINT       NOT NULL,
+    tipo             VARCHAR(20)  NOT NULL,   -- SANGRE, ORINA, RADIOGRAFIA o ECOGRAFIA
+    fecha_solicitud  DATE         NOT NULL,
+    estado           VARCHAR(20)  NOT NULL,   -- SOLICITADO o CON_RESULTADO
+    resultado        VARCHAR(500),
+    fecha_resultado  DATE,
+    FOREIGN KEY (mascota_id) REFERENCES mascotas(id),
+    FOREIGN KEY (veterinario_id) REFERENCES veterinarios(id)
+);
+
 -- ---------------------------------------------------------
 --  Datos de ejemplo
 -- ---------------------------------------------------------
-INSERT INTO usuarios (nombre, email, clave) VALUES
-    ('Recepción', 'recepcion@veterinaria.com', 'vet1234');
+-- Un usuario por rol, para probar qué ve cada uno:
+INSERT INTO usuarios (nombre, email, clave, rol) VALUES
+    ('Administración', 'admin@veterinaria.com',     'admin1234', 'ADMIN'),
+    ('Recepción',      'recepcion@veterinaria.com', 'vet1234',   'RECEPCION'),
+    ('Dr. Sosa',       'sosa@veterinaria.com',      'sosa1234',  'VETERINARIO');
 
 INSERT INTO duenos (nombre, apellido, dni, telefono, email) VALUES
     ('Ana',    'Gómez',     '30123456', '11 5555-1234', 'ana.gomez@mail.com'),
@@ -90,3 +107,9 @@ INSERT INTO turnos (mascota_id, veterinario_id, fecha_hora, motivo, estado, diag
     -- próximos
     (1, 1, TIMESTAMP(CURDATE() + INTERVAL 1 DAY, '10:00:00'), 'Control post vacuna', 'PENDIENTE', NULL),
     (2, 2, TIMESTAMP(CURDATE() + INTERVAL 1 DAY, '15:30:00'), 'Control dermatológico', 'PENDIENTE', NULL);
+
+-- Estudios: uno de sangre con resultado y otro esperando resultado.
+INSERT INTO estudios (mascota_id, veterinario_id, tipo, fecha_solicitud, estado, resultado, fecha_resultado) VALUES
+    (1, 1, 'SANGRE', CURDATE() - INTERVAL 30 DAY, 'CON_RESULTADO',
+        'Hemograma normal. Glucemia 95 mg/dl. Sin alteraciones.', CURDATE() - INTERVAL 28 DAY),
+    (3, 1, 'SANGRE', CURDATE() - INTERVAL 1 DAY, 'SOLICITADO', NULL, NULL);

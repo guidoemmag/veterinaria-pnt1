@@ -6,17 +6,10 @@
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-    <nav>
-        <a href="home.html">Inicio</a>
-        <a href="turnos.html">Turnos</a>
-        <a href="mascotas.html">Mascotas</a>
-        <a href="duenos.html">Dueños</a>
-        <a href="veterinarios.html">Veterinarios</a>
-        <a href="index.html">Salir</a>
-    </nav>
+    <nav id="menu"></nav> <!-- lo arma comun.js según el rol -->
     <main>
         <h1>Mascotas</h1>
-        <button onclick="mostrarFormulario(null)">+ Nueva mascota</button>
+        <button id="botonNuevo" onclick="mostrarFormulario(null)">➕ Nueva mascota</button>
         <p id="mensaje"></p>
 
         <div class="formulario" id="formulario">
@@ -50,6 +43,11 @@
             <table>
                 <thead><tr><th>Fecha</th><th>Veterinario</th><th>Motivo</th><th>Diagnóstico</th></tr></thead>
                 <tbody id="tablaHistoria"></tbody>
+            </table>
+            <h4>Estudios</h4>
+            <table>
+                <thead><tr><th>Pedido</th><th>Tipo</th><th>Estado</th><th>Resultado</th></tr></thead>
+                <tbody id="tablaEstudios"></tbody>
             </table>
             <br>
             <button class="boton-gris" onclick="document.getElementById('historia').style.display = 'none'">Cerrar</button>

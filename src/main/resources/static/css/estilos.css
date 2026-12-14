@@ -108,3 +108,81 @@ button {
     margin-bottom: 12px;
     box-sizing: border-box;
 }
+
+/* Usuario logueado y "Salir", a la derecha del menú */
+.usuario {
+    float: right;
+    color: white;
+}
+.usuario a {
+    margin-right: 0;
+    margin-left: 8px;
+}
+
+/* Botones con ícono (el texto aparece al pasar el mouse, por el "title") */
+.boton-icono {
+    font-size: 16px;
+    padding: 4px 8px;
+    background-color: white;     /* fondo blanco para que el ícono se vea bien */
+    border: 1px solid #d0dbd8;
+}
+.boton-icono:hover {
+    background-color: #e3f0ec;
+}
+
+/* Estados con color */
+.estado {
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;   /* que no se corte en dos renglones */
+}
+.estado-pendiente {
+    background-color: #fdf0c4;
+    color: #8a6d00;
+}
+.estado-ok {
+    background-color: #d4efe3;
+    color: #1e6b4f;
+}
+.estado-cancelado {
+    background-color: #f8d7d3;
+    color: #a02e22;
+}
+
+/* Landing (index.html) */
+.portada {
+    background-color: #2e7d6b;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+.portada h1 {
+    color: white;
+}
+.boton-grande {
+    display: inline-block;
+    background-color: white;
+    color: #2e7d6b;
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 12px;
+}
+.tarjeta {
+    display: inline-block;   /* una al lado de la otra */
+    vertical-align: top;
+    width: 23%;
+    margin-right: 1%;
+    box-sizing: border-box;  /* el ancho incluye el padding */
+    background-color: white;
+    border: 1px solid #d0dbd8;
+    border-radius: 6px;
+    padding: 16px;
+    text-align: center;
+}
+.tarjeta-icono {
+    font-size: 40px;
+}

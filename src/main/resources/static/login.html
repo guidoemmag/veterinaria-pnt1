@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Veterinaria - Ingresar</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <div class="caja-login">
+        <h1>🐾 Veterinaria ORT</h1>
+        <form id="formLogin">
+            <label for="email">Email</label>
+            <input type="email" id="email" required>
+            <label for="clave">Clave</label>
+            <input type="password" id="clave" required>
+            <button type="submit">Ingresar</button>
+        </form>
+        <p id="mensaje"></p>
+        <p><small>
+            Usuarios de prueba (uno por rol):<br>
+            admin@veterinaria.com / admin1234<br>
+            recepcion@veterinaria.com / vet1234<br>
+            sosa@veterinaria.com / sosa1234
+        </small></p>
+        <p><a href="index.html">← Volver</a></p>
+    </div>
+
+    <script src="js/comun.js"></script>
+    <script>
+        document.getElementById('formLogin').addEventListener('submit', function (event) {
+            event.preventDefault(); // que no se recargue la página
+
+            const datos = {
+                email: document.getElementById('email').value,
+                clave: document.getElementById('clave').value
+            };
+
+            fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(datos)
+            })
+                .then(response => response.text().then(texto => {
+                    if (response.ok) {
+                        // Login correcto: el backend manda el rol y lo guardo para las demás pantallas.
+                        sessionStorage.setItem('rol', texto);
+                        window.location.href = 'home.html';
+                    } else {
+                        mostrarMensaje(texto, true); // "Email o clave incorrectos"
+                    }
+                }));
+        });
+    </script>
+</body>
+</html>
